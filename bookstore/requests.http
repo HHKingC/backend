@@ -1,17 +1,20 @@
-### All books (own REST controller)
+### All books (own REST controller, log in with a browser)
 GET http://localhost:8080/books
 
-### One book (own REST controller)
+### One book (own REST controller, log in with a browser)
 GET http://localhost:8080/books/1
 
 ### Spring Data REST: all books
 GET http://localhost:8080/api/books
+Authorization: Basic admin admin
 
 ### Search by title
 GET http://localhost:8080/api/books/search/findByTitle?title=Animal%20Farm
+Authorization: Basic admin admin
 
 ### Add a book
 POST http://localhost:8080/api/books
+Authorization: Basic admin admin
 Content-Type: application/json
 
 {
@@ -25,9 +28,11 @@ Content-Type: application/json
 
 ### Update the price of book 1
 PATCH http://localhost:8080/api/books/1
+Authorization: Basic admin admin
 Content-Type: application/json
 
 { "price": 17.50 }
 
 ### Delete book 2
 DELETE http://localhost:8080/api/books/2
+Authorization: Basic admin admin
