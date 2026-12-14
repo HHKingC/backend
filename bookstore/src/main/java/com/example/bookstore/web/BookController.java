@@ -3,6 +3,7 @@ package com.example.bookstore.web;
 import com.example.bookstore.domain.Book;
 import com.example.bookstore.domain.BookRepository;
 import com.example.bookstore.domain.CategoryRepository;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -61,5 +62,19 @@ public class BookController {
         model.addAttribute("book", repository.findById(id).orElseThrow());
         model.addAttribute("categories", categoryRepository.findAll());
         return "editbook";
+    }
+
+    // REST: all books as JSON, http://localhost:8080/books
+    @GetMapping("/books")
+    @ResponseBody
+    public Iterable<Book> getBooks() {
+        return repository.findAll();
+    }
+
+    // REST: one book by id as JSON, http://localhost:8080/books/1
+    @GetMapping("/books/{id}")
+    @ResponseBody
+    public ResponseEntity<Book> getBook(@PathVariable("id") Long id) {
+        return ResponseEntity.of(repository.findById(id));
     }
 }

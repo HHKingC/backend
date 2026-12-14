@@ -1,0 +1,33 @@
+### All books (own REST controller)
+GET http://localhost:8080/books
+
+### One book (own REST controller)
+GET http://localhost:8080/books/1
+
+### Spring Data REST: all books
+GET http://localhost:8080/api/books
+
+### Search by title
+GET http://localhost:8080/api/books/search/findByTitle?title=Animal%20Farm
+
+### Add a book
+POST http://localhost:8080/api/books
+Content-Type: application/json
+
+{
+  "title": "1984",
+  "author": "George Orwell",
+  "publicationYear": 1949,
+  "isbn": "3334445-6",
+  "price": 15.90,
+  "category": "http://localhost:8080/api/categories/2"
+}
+
+### Update the price of book 1
+PATCH http://localhost:8080/api/books/1
+Content-Type: application/json
+
+{ "price": 17.50 }
+
+### Delete book 2
+DELETE http://localhost:8080/api/books/2
