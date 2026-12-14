@@ -2,6 +2,7 @@ package com.example.bookstore.web;
 
 import com.example.bookstore.domain.Book;
 import com.example.bookstore.domain.BookRepository;
+import com.example.bookstore.domain.CategoryRepository;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,8 +15,11 @@ public class BookController {
 
     private final BookRepository repository;
 
-    public BookController(BookRepository repository) {
+    private final CategoryRepository categoryRepository;
+
+    public BookController(BookRepository repository, CategoryRepository categoryRepository) {
         this.repository = repository;
+        this.categoryRepository = categoryRepository;
     }
 
     // http://localhost:8080/index
@@ -35,6 +39,7 @@ public class BookController {
     @GetMapping("/add")
     public String addBook(Model model) {
         model.addAttribute("book", new Book());
+        model.addAttribute("categories", categoryRepository.findAll());
         return "addbook";
     }
 
@@ -54,6 +59,7 @@ public class BookController {
     @GetMapping("/edit/{id}")
     public String editBook(@PathVariable("id") Long id, Model model) {
         model.addAttribute("book", repository.findById(id).orElseThrow());
+        model.addAttribute("categories", categoryRepository.findAll());
         return "editbook";
     }
 }
